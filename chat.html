@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Tourist Guide - AI Travel Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <header class="chat-header">
+            <div class="header-left">
+                <div class="logo-small">
+                    <svg width="40" height="40" viewBox="0 0 60 60" fill="none">
+                        <circle cx="30" cy="30" r="28" fill="url(#gradient)"/>
+                        <path d="M30 15L35 25H25L30 15Z M20 35L30 25L40 35H20Z M25 40H35V45H25V40Z" fill="white"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0" y1="0" x2="60" y2="60">
+                                <stop offset="0%" stop-color="#FF6B6B"/>
+                                <stop offset="100%" stop-color="#4ECDC4"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Smart Tourist Guide</h1>
+                    <p class="status">AI Travel Assistant</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="toggleHistoryBtn" class="icon-btn" title="Toggle History">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </button>
+                <button id="darkModeToggle" class="icon-btn" title="Toggle Dark Mode">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <div class="welcome-icon">🌍</div>
+                    <h2>Welcome to Smart Tourist Guide!</h2>
+                    <p>I'm your AI travel assistant. Ask me about destinations, itineraries, or travel tips.</p>
+                    <div class="suggestions">
+                        <button class="suggestion-chip">Plan a 5-day trip to Paris</button>
+                        <button class="suggestion-chip">Best time to visit Japan</button>
+                        <button class="suggestion-chip">Budget travel tips for Thailand</button>
+                        <button class="suggestion-chip">Top attractions in Rome</button>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="history-sidebar" id="historySidebar">
+                <div class="history-header">
+                    <h3>📜 Chat History</h3>
+                    <button id="clearHistoryBtn" class="btn-clear" title="Clear History">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty">
+                        <p>No chat history yet</p>
+                        <p class="history-hint">Your conversations will appear here</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <textarea id="messageInput" placeholder="Ask about any destination..." rows="1"></textarea>
+                <button id="voiceBtn" class="icon-btn voice-btn" title="Voice Input">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                </button>
+                <button id="sendBtn" class="icon-btn send-btn" title="Send Message">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
